@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --text-strong: #0f2a3d;
+  --text-muted: #17364a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: linear-gradient(180deg, #f3f7fb 0%, #edf3f8 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+.input-style {
+  @apply w-full rounded-xl border border-[#cfe0eb] bg-white/95 px-4 py-3 text-gray-800 placeholder-gray-400 shadow-[0_1px_2px_rgba(15,42,61,0.05)] 
+  focus:border-[#1CA7C8] focus:ring-4 focus:ring-[#1CA7C8]/20 focus:outline-none transition-all duration-200;
+}
+
+.text-gray-400,
+.text-gray-500,
+.text-gray-600,
+.text-gray-700,
+.text-gray-800 {
+  color: var(--text-muted) !important;
+}
+
+.placeholder-gray-400::placeholder {
+  color: #3b5b72 !important;
+}
+
+.toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.toast-item {
+  min-width: 17rem;
+  max-width: 24rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d2e0ea;
+  background: #ffffff;
+  color: #0f2a3d;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(11, 35, 50, 0.15);
+  pointer-events: auto;
+}
+
+.toast-item.success {
+  border-color: #9fdfb8;
+  background: #ecfdf3;
+  color: #166534;
+}
+
+.toast-item.error {
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #9f1239;
+}
+
+.toast-item.info {
+  border-color: #bcdcf1;
+  background: #eff8ff;
+  color: #0c4a6e;
+}
+
+.toast-item button {
+  border: 0;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
